@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="2026年12月14日之后公开的 Skydive 演示：官方短片、别人的实测，以及作者自己标出的翻车。点开就能看。">
+<meta property="og:title" content="Skydive 实录：官方演示和别人测到的边界">
+<meta property="og:description" content="两分钟看官方在做什么，再看别人在自己电脑上试成了什么、没做成什么。链接都是原片和原帖。">
+<meta property="og:image" content="https://i.ytimg.com/vi/PTuBIC_1tmc/maxresdefault.jpg">
+<title>Skydive 实录合集</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --card: #161618;
+    --ink: #f5f5f7;
+    --soft: #b4b4ba;
+    --faint: #8e8e93;
+    --line: rgba(255,255,255,0.14);
+    --glass: rgba(44, 44, 48, 0.62);
+    --yt: #ff3b30;
+    --x: #f5f5f7;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    background:
+      radial-gradient(1200px 520px at 50% -180px, rgba(255,255,255,0.05), transparent 60%),
+      var(--bg);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+  .dock {
+    position: sticky;
+    top: 14px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 10px 12px 10px 18px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.35),
+      0 16px 40px rgba(0,0,0,0.35);
+    backdrop-filter: blur(28px) saturate(1.7);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  }
+  .dock b { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
+  .dock .sub { color: var(--faint); font-size: 12px; margin-left: 6px; }
+  .lang {
+    display: flex;
+    margin-left: auto;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    overflow: hidden;
+  }
+  .lang button {
+    border: 0;
+    background: transparent;
+    color: var(--soft);
+    font: inherit;
+    font-size: 12px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: #fff; color: #111; }
+  .filters { display: flex; gap: 6px; }
+  .filters button {
+    border: 0;
+    background: transparent;
+    color: var(--soft);
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] {
+    background: rgba(255,255,255,0.92);
+    color: #111;
+  }
+
+  header.hero { padding: 42px 0 8px; }
+  .kicker { margin: 0 0 10px; color: var(--faint); font-size: 13px; }
+  .kicker a { color: #ffd60a; text-decoration: none; }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-weight: 680;
+  }
+  .dek { max-width: 40em; color: var(--soft); font-size: 17px; margin: 14px 0 0; }
+
+  h2, #feature { scroll-margin-top: 84px; }
+  h2 {
+    margin: 36px 0 14px;
+    font-size: 13px;
+    font-weight: 620;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .feature { display: block; margin-top: 34px; }
+  .stage, .side article, .card, .xcard {
+    transition: transform .22s ease, border-color .22s ease;
+  }
+  .stage:hover, .side article:hover, .card:hover, .xcard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.16);
+  }
+  .stage .frame { aspect-ratio: 16 / 9; max-height: min(70vh, 640px); }
+  .stage .frame img { object-position: center 42%; }
+  .stage, .side article, .card {
+    background: var(--card);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .frame img, .frame iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; background: #000; }
+  .frame img { image-rendering: auto; }
+  .frame button {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .play {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 999px;
+    color: white;
+    background: rgba(20,20,22,0.45);
+    border: 1px solid rgba(255,255,255,0.28);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+    font-size: 13px;
+    font-weight: 620;
+  }
+  .play i {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: white; color: #111;
+    display: grid; place-items: center;
+    font-style: normal; font-size: 11px;
+  }
+  .meta { padding: 14px 16px 16px; }
+  .meta h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.02em; }
+  .who { color: var(--soft); font-size: 13px; }
+  .url {
+    display: block;
+    margin-top: 8px;
+    color: #8ab4ff;
+    font-size: 12px;
+    word-break: break-all;
+    text-decoration: none;
+  }
+  .url:hover { text-decoration: underline; }
+  .pill {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.08);
+    color: var(--soft);
+  }
+  .pill.yt { color: #ffd1cc; background: rgba(255,59,48,0.18); }
+  .pill.fail { color: #f3d2cc; background: rgba(159, 61, 50, 0.35); }
+  .card.fail, .xcard.fail { box-shadow: inset 3px 0 0 #9f3d32; }
+
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .side .frame { aspect-ratio: 16 / 9; }
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .paths button {
+    text-align: left;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 14px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .paths button:hover { background: rgba(255,255,255,0.08); }
+  .paths small { display: block; margin-top: 4px; color: var(--faint); font-size: 12px; }
+  .by { color: var(--faint); font-size: 12px; text-decoration: none; white-space: nowrap; }
+  .by:hover { color: white; }
+  .local-note { display: none; margin: 12px 0 0; color: #ffd60a; font-size: 13px; max-width: 44em; }
+  .local-note.show { display: block; }
+  .credit { margin-top: 18px; max-width: 46em; }
+  .side h3 { font-size: 15px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .xgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .xcard {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+  }
+  .xcard:hover { background: rgba(255,255,255,0.07); }
+  .mark {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    display: grid; place-items: center;
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,0.12);
+    font-weight: 720;
+    letter-spacing: -0.04em;
+  }
+  .xcard h3 { margin: 2px 0 4px; font-size: 15px; letter-spacing: -0.02em; }
+  .xcard p { margin: 0; color: var(--soft); font-size: 13px; }
+  .xcard .url { margin-top: 6px; }
+  article.hide, .xcard.hide, .feature.hide { display: none; }
+  .empty { display: none; color: var(--faint); padding: 24px 0 40px; }
+  .empty.show { display: block; }
+
+  footer {
+    padding: 28px 0 64px;
+    color: var(--faint);
+    font-size: 13px;
+  }
+  footer a { color: #8ab4ff; }
+
+  @media (max-width: 900px) {
+    .dock { flex-wrap: wrap; border-radius: 24px; }
+    .filters { width: 100%; margin-left: 0; overflow: auto; }
+    .feature, .grid, .xgrid, .paths, .side { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="dock">
+      <b data-zh="Skydive 实录" data-en="Skydive tapes">Skydive 实录</b>
+      <span class="sub" id="count"></span>
+      <a class="by" href="https://hiapi.ai" target="_blank" rel="noopener" data-zh="HiAPI 整理" data-en="Curated by HiAPI">HiAPI 整理</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" aria-pressed="true" data-zh="全部" data-en="All">全部</button>
+        <button type="button" data-filter="yt" aria-pressed="false">YouTube</button>
+        <button type="button" data-filter="x" aria-pressed="false">X</button>
+        <button type="button" data-filter="official" aria-pressed="false" data-zh="官方" data-en="Official">官方</button>
+        <button type="button" data-filter="fail" aria-pressed="false" data-zh="翻车" data-en="Broke">翻车</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <p class="kicker" data-zh="2026.12.14–16 · 原片和原帖都在下面" data-en="Dec 14–16, 2026 · originals linked below">2026.12.14–16 · 原片和原帖都在下面</p>
+      <h1 data-html="1" data-zh="两天里的 Skydive，<br>收成一份可以转发的目录。" data-en="Two days of Skydive,<br>filed so you can forward it.">两天里的 Skydive，<br>收成一份可以转发的目录。</h1>
+      <p class="dek" data-zh="给还没时间把直播、实测和帖子翻完的人。点封面打开原片。先看官方两分钟在演示什么，再看别人在自己电脑上试成了什么。做不成的单独标出来，避免只看到剪辑过的成功。" data-en="For anyone who has not sat through the livestream, the tests, and the posts. Click a cover to open the original. Start with the two-minute official film, then see what other people got working on their own computers. The misses are marked, so a cut of successes is not the whole story.">给还没时间把直播、实测和帖子翻完的人。点封面打开原片。先看官方两分钟在演示什么，再看别人在自己电脑上试成了什么。做不成的单独标出来，避免只看到剪辑过的成功。</p>
+      <div class="paths">
+        <button type="button" data-filter="official"><span data-zh="先看官方" data-en="Start official">先看官方</span><small data-zh="短片、直播、无障碍那场" data-en="Short film, livestream, accessibility session">短片、直播、无障碍那场</small></button>
+        <button type="button" data-filter="yt"><span data-zh="看别人的实测" data-en="Other people's tests">看别人的实测</span><small data-zh="剪辑、游戏、设计、办公" data-en="Editing, games, design, desk work">剪辑、游戏、设计、办公</small></button>
+        <button type="button" data-filter="fail"><span data-zh="先看做不成的" data-en="See what failed">先看做不成的</span><small data-zh="开车、挖矿、抢票、抓取" data-en="Driving, mining, tickets, grasping">开车、挖矿、抢票、抓取</small></button>
+      </div>
+    </header>
+
+    <section class="feature" data-kind="yt official" id="feature">
+      <article class="stage">
+        <div class="frame">
+          <img alt="Meet Skydive 封面" data-id="PTuBIC_1tmc" decoding="async" src="https://i.ytimg.com/vi/PTuBIC_1tmc/maxresdefault.jpg">
+          <button type="button" data-yt="PTuBIC_1tmc" aria-label="播放 Meet Skydive">
+            <span class="play"><i>▶</i> <span data-zh="打开原片" data-en="Open">打开原片</span></span>
+          </button>
+        </div>
+        <div class="meta">
+          <span class="pill yt">YouTube</span><span class="pill off" data-zh="官方" data-en="Official">官方</span><span class="pill">2:20</span>
+          <h3>Meet Skydive in ChatGPT</h3>
+          <div class="who" data-zh="OpenAI · 改日历、抄菜谱、写邮件、调着色器。话还没说完，窗口已经在动。" data-en="OpenAI. It moves a calendar, copies a recipe, writes email, and tunes a shader. The window is already moving before the sentence ends.">OpenAI · 改日历、抄菜谱、写邮件、调着色器。话还没说完，窗口已经在动。</div>
+          <a class="url" href="https://www.youtube.com/watch?v=PTuBIC_1tmc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=PTuBIC_1tmc</a>
+        </div>
+      </article>
+      <div class="side">
+        <article>
+          <div class="frame">
+            <img alt="发布直播封面" data-id="suIHOhNhgao" decoding="async" src="https://i.ytimg.com/vi/suIHOhNhgao/maxresdefault.jpg">
+            <button type="button" data-yt="suIHOhNhgao" aria-label="播放发布直播">
+              <span class="play"><i>▶</i> 23:13</span>
+            </button>
+          </div>
+          <div class="meta">
+            <h3 data-zh="发布直播" data-en="Launch livestream">发布直播</h3>
+            <div class="who" data-zh="2048、Gmail、边听边画、Photo Booth 记分。" data-en="2048, Gmail, a diagram drawn while someone is still talking, and a Photo Booth scoreboard.">2048、Gmail、边听边画、Photo Booth 记分。</div>
+            <a class="url" href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener">youtube.com/watch?v=suIHOhNhgao</a>
+          </div>
+        </article>
+        <article>
+          <div class="frame">
+            <img alt="Steve Way 实测封面" data-id="HyCI00V-rDA" decoding="async" src="https://i.ytimg.com/vi/HyCI00V-rDA/maxresdefault.jpg">
+            <button type="button" data-yt="HyCI00V-rDA" aria-label="播放 Steve Way 的反应">
+              <span class="play"><i>▶</i> 4:06</span>
+            </button>
+          </div>
+          <div class="meta">
+            <h3 data-zh="Steve Way 的第一反应" data-en="Steve Way's first try">Steve Way 的第一反应</h3>
+            <div class="who" data-zh="OpenAI · 不用键盘，在 Premiere 里把片子做完。" data-en="OpenAI. No keyboard. He finishes a cut in Premiere.">OpenAI · 不用键盘，在 Premiere 里把片子做完。</div>
+            <a class="url" href="https://www.youtube.com/watch?v=HyCI00V-rDA" target="_blank" rel="noopener">youtube.com/watch?v=HyCI00V-rDA</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <h2 id="yt-label">YouTube</h2>
+    <div class="grid" id="yt"></div>
+
+    <h2 id="x-label">X</h2>
+    <div class="xgrid" id="x"></div>
+    <p class="empty" id="empty" data-zh="这个筛选下面没有条目。" data-en="Nothing under this filter.">这个筛选下面没有条目。</p>
+
+    <footer>
+      <p data-html="1" data-zh="每条都链到原片或原帖。官方速度是 OpenAI 自己测的。翻车按作者公开说的结果标，没有替他们圆场。更多英文条目在 <a href=&quot;https://github.com/Wanli-Lee/awesome-skydive&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>awesome-skydive</a>，中文长拆解在 <a href=&quot;https://www.bilibili.com/video/BV1PjUPzZESY/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>B 站</a>。打不开 X，多半是登录或地区。" data-en="Every item links to the original video or post. Speed numbers are OpenAI's own measurements. Failures follow what the authors said happened. More English entries are in <a href=&quot;https://github.com/Wanli-Lee/awesome-skydive&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>awesome-skydive</a>. A long Chinese breakdown is on <a href=&quot;https://www.bilibili.com/video/BV1PjUPzZESY/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Bilibili</a>. If X will not open, it is usually a login or a region.">每条都链到原片或原帖。官方速度是 OpenAI 自己测的。翻车按作者公开说的结果标，没有替他们圆场。更多英文条目在 <a href="https://github.com/Wanli-Lee/awesome-skydive" target="_blank" rel="noopener">awesome-skydive</a>，中文长拆解在 <a href="https://www.bilibili.com/video/BV1PjUPzZESY/" target="_blank" rel="noopener">B 站</a>。打不开 X，多半是登录或地区。</p>
+      <p class="credit" data-html="1" data-zh="这份目录由 <a href=&quot;https://hiapi.ai&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>HiAPI</a> 整理。HiAPI 把图像、视频、音频模型收成一个接口，给要接生成能力的人和 Agent 用。看这些演示，和要不要接模型，是两件事。这页只做前面那件。" data-en="Compiled by <a href=&quot;https://hiapi.ai&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>HiAPI</a>. HiAPI is one API for image, video, and audio models, for people and agents who need generation. Watching these demos and deciding to call a model are two different jobs. This page only does the first.">这份目录由 <a href="https://hiapi.ai" target="_blank" rel="noopener">HiAPI</a> 整理。HiAPI 把图像、视频、音频模型收成一个接口，给要接生成能力的人和 Agent 用。看这些演示，和要不要接模型，是两件事。这页只做前面那件。</p>
+    </footer>
+  </div>
+
+  <script>
+    const yt = [
+      ["nZ7w6HxRoNU", "19:15", "19:15", "Varun Mayya", "Photoshop 做海报，DaVinci 剪片，摄像头玩石头剪刀布。", "A poster in Photoshop, a cut in DaVinci, rock-paper-scissors on the camera.", "https://www.youtube.com/watch?v=nZ7w6HxRoNU", ""],
+      ["2lDQHLyMngI", "11:36", "11:36", "Peter Yang", "星际争霸简单电脑赢了。赛博朋克里找车、开车，他接手后还是失败。", "Beat a very easy StarCraft computer. Finding a car and driving in Cyberpunk still failed after he took over.", "https://www.youtube.com/watch?v=2lDQHLyMngI&t=40s", "fail"],
+      ["eDxivJuAP6k", "22:38", "22:38", "Nate Herk", "Codex 里盖一座小城，Canva 里画脸。他写到连续用过 20 分钟会变慢，重启后又顺了。", "Built a tiny city in Codex and painted a face in Canva. He wrote that it slowed after about 20 minutes and felt fine again after a restart.", "https://www.youtube.com/watch?v=eDxivJuAP6k", ""],
+      ["8V-f9Eka0rM", "27:00", "27:00", "Alex Finn", "实时翻译、扑克、CapCut 剪掉口头禅、给橄榄球录像写路线。标题把这件事叫成 AGI。", "Live translation, poker, cutting filler out of a CapCut video, notes on a football tape. The title calls this AGI.", "https://www.youtube.com/watch?v=8V-f9Eka0rM", ""],
+      ["xPQhHj4Gprw", "26 分钟", "26 min", "Max Blade", "割虚拟草坪、改正在直播的封面、画钢铁侠、让它给自己做声音。", "Mowed a virtual lawn, changed a live thumbnail, drew Iron Man, and had it build itself a voice.", "https://www.youtube.com/watch?v=xPQhHj4Gprw", ""],
+      ["oNbantrpTJs", "约 11 分钟", "~11 min", "Feras Byte", "GeoGuessr、沙特联赛表、井字棋，中途去上了一课 Illustrator 渐变。", "GeoGuessr, a Saudi league table, tic-tac-toe, then a detour into an Illustrator gradient lesson.", "https://www.youtube.com/watch?v=oNbantrpTJs", ""],
+      ["UJMrCTgJi0I", "长测", "long", "Theo · t3.gg", "井字棋打到一半被他喊停。他想中途把模型调到更快，说设置里改不了。", "He stopped a tic-tac-toe game halfway. He tried to switch the model faster mid-run and said that control was not there.", "https://www.youtube.com/watch?v=UJMrCTgJi0I&t=1281s", "fail"],
+      ["iwrjSkTQ2-w", "数钞票", "cash", "Muratcan Safyürek", "钞票从摄像头前过去，屏幕上的总额从 80 里拉加到 350。", "Banknotes pass the camera and the on-screen total climbs from 80 lira to 350.", "https://www.youtube.com/watch?v=iwrjSkTQ2-w&t=350s", ""],
+      ["h9cjkIrU-CA", "计分", "score", "JM", "左右手当两个选手，Photo Booth 上记分。他中途纠正过拍照时机。", "His two hands are the players. Photo Booth keeps score. He corrected the photo timing once.", "https://www.youtube.com/watch?v=h9cjkIrU-CA&t=99s", ""],
+      ["yNlvLy2K76o", "游戏", "games", "Alex Grankin", "拿游戏试手速和跟靶。他报了自己的点击速度，也说移动靶赢过自己。", "Games as a speed test. He reported his own click rate and said he also lost on moving targets.", "https://www.youtube.com/watch?v=yNlvLy2K76o&t=165s", ""],
+      ["xnoo6TJWm2Q", "中文长测", "long, ZH", "AI超元域", "Mac 上的长实测。其中一段是对着摄像头比 OK，它等这一下再截图。", "A long Mac test in Chinese. In one stretch it waits for an OK sign to the camera, then takes the screenshot.", "https://www.youtube.com/watch?v=xnoo6TJWm2Q&t=318s", ""],
+      ["1tGUSXRge2k", "实测", "test", "Melvynx", "法语长测。里面有一段用拍手当播放和暂停，去控制 YouTube Music。", "A long test in French. One stretch uses a clap as play and pause for YouTube Music.", "https://www.youtube.com/watch?v=1tGUSXRge2k&t=723s", ""]
+    ];
+
+    const xs = [
+      ["OpenAI", "你说话，它去做。", "You speak. It does the work.", "发布当天的官方帖。", "The official post from launch day.", "https://x.com/OpenAI/status/2132557293476823050", "official"],
+      ["viticci", "MacStories 抢先看完最快档。", "MacStories saw the fastest tier first.", "Federico Viticci 写他看 Ari 演示，最快档能到 26 倍。", "Federico Viticci on watching Ari's demo. Fastest is the 26× tier.", "https://x.com/viticci/status/2132551268878975349", "official"],
+      ["annietma", "折纸跟不上，就先暂停。", "When she fell behind, it paused.", "OpenAI 的 Annie Ma。红纸教程，最后给纸鹤 8/10。", "OpenAI's Annie Ma. A red-paper crane tutorial. Final score 8/10.", "https://x.com/annietma/status/2132561445179314680", ""],
+      ["altryne", "观众说这是假的，它读完评论出声回了。", "A viewer called it fake. It read the comment and answered out loud.", "评论从直播里被看见，再用 ElevenLabs 说出来。", "The comment was spotted on the livestream, then spoken through ElevenLabs.", "https://x.com/altryne/status/2132623132573958642", ""],
+      ["gabrielchua", "维基竞速，顺手拿鸡块量长城。", "A Wikipedia race, plus the Great Wall measured in chicken nuggets.", "页面还在跳，旁边的问题也在答。", "The pages keep changing, and the side questions still get answers.", "https://x.com/gabrielchua/status/2132633890502447170", ""],
+      ["aravindr93", "手里是红块，改口要黄块。", "It was holding red. He asked for yellow.", "仿真机械臂把红的放下，黄的搭上塔。", "The simulated arm puts red down and stacks yellow.", "https://x.com/aravindr93/status/2132662449820336511", ""],
+      ["_julianschiavo", "两个人共用一套打碟台。", "Two people, one DJ deck.", "音轨名字随着混音在变。", "Track names change as the mix does.", "https://x.com/_julianschiavo/status/2132605618137727013", ""],
+      ["h4nkdog", "虚拟积木叠在真实客厅里。", "Virtual blocks in a real living room.", "Quest 和 Mac 看同一场。他伸手把塔推倒。", "Quest and Mac share one scene. He knocks the tower over with his hand.", "https://x.com/h4nkdog/status/2132846356817485995", ""],
+      ["mihilopps", "用画接词，不写字。", "A word game played only in drawings.", "日语词尾接词头：茄子后面画西瓜。", "Japanese shiritori: eggplant, then watermelon.", "https://x.com/mihilopps/status/2132843167657664845", ""],
+      ["AlchainHust", "摊掌暂停，握拳继续。", "Open palm pauses. A fist resumes.", "B 站画面上叠了四条手势规则。", "Four gesture rules over a Bilibili video.", "https://x.com/AlchainHust/status/2132725733269348396", ""],
+      ["AlexFinn", "辩论还在放，计数规则中途改了。", "The debate keeps playing while the counting rule changes.", "画面上两边各有计数。事实判断没有被第三方核对。", "Marks on both sides. The factual calls were not checked by anyone else.", "https://x.com/AlexFinn/status/2132624959583461882", ""],
+      ["danshipper", "Slack 搜索从空到三条。", "A Slack search goes from empty to three hits.", "其中一条被圈出来，旁边写了理由。", "One is circled, with a reason beside it.", "https://x.com/danshipper/status/2132552072709206345", ""],
+      ["DotCSV", "火车票填到网站报错。", "The train form ends on a site error.", "马德里到塞维利亚。票没有买出来。", "Madrid to Seville. No ticket.", "https://x.com/DotCSV/status/2132616647961985437", "fail"],
+      ["EthanClinick", "我的世界里挖穿了。", "It dug through the floor in Minecraft.", "往下挖，掉进洞，人没了，钻石没找到。", "Down into a cave. The character is gone. No diamonds.", "https://x.com/EthanClinick/status/2132602105131311249", "fail"],
+      ["sir_lemmings", "第一关都没过去。", "It never cleared level one.", "红块躲移动的障碍。失败次数到 5。", "Steer a red square through moving obstacles. Five failures.", "https://x.com/sir_lemmings/status/2132713458151903379", "fail"],
+      ["HaoZhe1451", "真机械手没有抓起黄方块。", "A real hand never picked up the yellow cube.", "两只手腕摄像头看着，方块还在桌上。", "Two wrist cameras. The cube is still on the table.", "https://x.com/HaoZhe1451/status/2132894316800647406", "fail"],
+      ["mattshumer_", "Spotlight 打开了旧的 Codex。", "Spotlight opened an old Codex.", "当前窗口已经开着，它又拉起一个旧副本。", "A window was already open. It launched an older copy.", "https://x.com/mattshumer_/status/2132554507712434652", "fail"]
+    ];
+
+    const ytRoot = document.querySelector("#yt");
+    const xRoot = document.querySelector("#x");
+
+    yt.forEach(([id, timeZh, timeEn, who, zh, en, href, tone]) => {
+      const el = document.createElement("article");
+      el.className = "card" + (tone === "fail" ? " fail" : "");
+      el.dataset.kind = "yt " + tone;
+      el.innerHTML = `
+        <div class="frame">
+          <img alt="${who}" data-id="${id}" decoding="async" loading="lazy" src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg">
+          <button type="button" data-yt="${id}" aria-label="Open ${who}"><span class="play"><i>▶</i> <span data-zh="${timeZh}" data-en="${timeEn}">${timeZh}</span></span></button>
+        </div>
+        <div class="meta">
+          <span class="pill yt">YouTube</span>${tone === "fail" ? '<span class="pill fail" data-zh="翻车" data-en="Broke">翻车</span>' : ""}
+          <h3>${who}</h3>
+          <div class="who" data-zh="${zh.replace(/"/g, "&quot;")}" data-en="${en.replace(/"/g, "&quot;")}">${zh}</div>
+          <a class="url" href="${href}" target="_blank" rel="noopener">${href.replace("https://", "")}</a>
+        </div>`;
+      ytRoot.appendChild(el);
+    });
+
+    xs.forEach(([handle, titleZh, titleEn, textZh, textEn, href, tone]) => {
+      const a = document.createElement("a");
+      a.className = "xcard" + (tone === "fail" ? " fail" : "");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.dataset.kind = "x " + tone;
+      const badge = tone === "fail"
+        ? '<span class="pill fail" data-zh="翻车" data-en="Broke">翻车</span>'
+        : tone === "official"
+          ? '<span class="pill off" data-zh="官方" data-en="Official">官方</span>'
+          : "";
+      a.innerHTML = `
+        <div class="mark">𝕏</div>
+        <div>
+          <span class="pill">X</span>${badge}
+          <h3>@${handle}</h3>
+          <p><strong data-zh="${titleZh.replace(/"/g, "&quot;")}" data-en="${titleEn.replace(/"/g, "&quot;")}" style="color:#f5f5f7;font-weight:620">${titleZh}</strong> <span data-zh="${textZh.replace(/"/g, "&quot;")}" data-en="${textEn.replace(/"/g, "&quot;")}">${textZh}</span></p>
+          <span class="url">${href.replace("https://", "")}</span>
+        </div>`;
+      xRoot.appendChild(a);
+    });
+
+    function setLang(lang) {
+      lang = lang === "en" ? "en" : "zh";
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.title = lang === "en" ? "Skydive tapes" : "Skydive 实录合集";
+      try { localStorage.setItem("skydive-lang", lang); } catch (err) {}
+      document.querySelectorAll(".lang button").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+      });
+      document.querySelectorAll("[data-zh]").forEach((el) => {
+        const value = el.dataset[lang];
+        if (value == null) return;
+        if (el.dataset.html === "1") el.innerHTML = value;
+        else el.textContent = value;
+      });
+      document.getElementById("count").textContent = lang === "en"
+        ? `${3 + yt.length} on YouTube · ${xs.length} on X`
+        : `${3 + yt.length} 条 YouTube · ${xs.length} 条 X`;
+    }
+    const start = new URLSearchParams(location.search).get("lang")
+      || (typeof localStorage !== "undefined" && localStorage.getItem("skydive-lang"))
+      || "zh";
+    setLang(start);
+    document.querySelectorAll(".lang button").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    function sharpen(img) {
+      const id = img.dataset.id;
+      if (!id) return;
+      const chain = ["maxresdefault", "sddefault", "hqdefault"];
+      let step = chain.findIndex((name) => (img.getAttribute("src") || "").includes(name));
+      if (step < 0) step = 0;
+      const load = (index) => {
+        step = index;
+        img.src = "https://i.ytimg.com/vi/" + id + "/" + chain[index] + ".jpg";
+      };
+      img.addEventListener("error", () => { if (step < chain.length - 1) load(step + 1); });
+      img.addEventListener("load", () => {
+        if (img.naturalWidth > 0 && img.naturalWidth < 640 && step < chain.length - 1) load(step + 1);
+      });
+      if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 640) load(step + 1);
+    }
+    document.querySelectorAll("img[data-id]").forEach(sharpen);
+
+    function play(btn) {
+      const link = btn.closest("article") && btn.closest("article").querySelector("a.url");
+      const href = link ? link.href : ("https://www.youtube.com/watch?v=" + btn.dataset.yt);
+      window.open(href, "_blank", "noopener");
+    }
+    document.body.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-yt]");
+      if (btn) play(btn);
+    });
+
+    const dockButtons = [...document.querySelectorAll(".filters button")];
+    const items = [...document.querySelectorAll("[data-kind]")];
+    function currentView() {
+      const view = new URLSearchParams(location.search).get("view");
+      return ["yt", "x", "official", "fail"].includes(view) ? view : "all";
+    }
+    function applyFilter(key, quiet) {
+      dockButtons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === key ? "true" : "false"));
+      let shown = 0;
+      items.forEach((el) => {
+        const ok = key === "all" || el.dataset.kind.split(" ").includes(key);
+        el.classList.toggle("hide", !ok);
+        if (ok) shown++;
+      });
+      const ytOn = [...ytRoot.children].some((el) => !el.classList.contains("hide"));
+      const xOn = [...xRoot.children].some((el) => !el.classList.contains("hide"));
+      document.getElementById("yt-label").style.display = ytOn ? "" : "none";
+      document.getElementById("x-label").style.display = xOn ? "" : "none";
+      document.getElementById("empty").classList.toggle("show", shown === 0);
+      if (quiet) return;
+      const url = new URL(location.href);
+      if (key === "all") url.searchParams.delete("view");
+      else url.searchParams.set("view", key);
+      history.pushState({ view: key }, "", url);
+    }
+    window.addEventListener("popstate", () => applyFilter(currentView(), true));
+    applyFilter(currentView(), true);
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.filter);
+        if (!btn.closest(".paths")) return;
+        const target = btn.dataset.filter === "official" ? "feature" : "yt-label";
+        document.getElementById(target).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</body>
+</html>
